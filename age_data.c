@@ -200,3 +200,75 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
 
     printf("\n***************************************************************\n");
 }
+
+void menu_age_data(Chainon_age *tete){
+	int choix_genre;
+	int choix_usager;
+	int continuer = 1;
+	while(continuer){
+		printf("\n");
+		printf("***************************************\n");
+        printf("          MENU AGE_DATA\n");
+        printf("***************************************\n");
+		printf("1. Consulter les statistiques par age\n");
+        printf("0. Quitter\n");
+        printf("\nVotre choix : ");
+		
+		if (scanf("%d", &continuer) != 1) {
+            printf("Saisie invalide.\n");
+            while (getchar() != '\n'){
+            continuer = 1;
+			}
+            continue;
+        }
+		if (continuer == 0) {
+            printf("Retour au menu principal.\n");
+            break;
+        }
+		if (continuer != 1) {
+            printf("Choix invalide. Veuillez recommencer.\n");
+            continuer = 1;
+            continue;
+        }
+		printf("\n----------- FILTRE GENRE -----------\n");
+        printf("0. Tous les genres\n");
+        printf("%d. Hommes\n", MASCULIN);
+        printf("%d. Femmes\n", FEMININ);
+
+        printf("Votre choix : ");
+		 if (scanf("%d", &choix_genre) != 1) {
+            printf("Saisie invalide.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+
+        if (choix_genre != 0 &&
+            choix_genre != MASCULIN &&
+            choix_genre != FEMININ) {
+
+            printf("Choix invalide.\n");
+            continue;
+        }
+		printf("\n--------- FILTRE TYPE USAGER ---------\n");
+        printf("0. Tous les usagers\n");
+        printf("%d. Conducteurs\n", CONDUCTEUR);
+        printf("%d. Passagers\n", PASSAGER);
+        printf("%d. Pietons\n", PIETON);
+
+        printf("Votre choix : ");
+
+        if (scanf("%d", &choix_usager) != 1) {
+            printf("Saisie invalide.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+		 if (choix_usager != 0 &&
+            (choix_usager < CONDUCTEUR ||
+             choix_usager > PIETON)) {
+
+            printf("Choix invalide.\n");
+            continue;
+        }
+		 afficher_pyramide_ages(tete, choix_genre, choix_usager);
+	}
+}
