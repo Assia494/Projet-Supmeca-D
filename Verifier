@@ -64,8 +64,11 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
     else if (filtre_usager == PASSAGER) {
         printf("Usager : passagers\n");
     }
-    else {
+    else if (filtre_usager == PIETON) {
         printf("Usager : piétons\n");
+    }
+    else {
+        printf("Usager : tous\n");
     }
 
     printf("Victimes retenues : %d\n\n", total_victimes_retenues);  
