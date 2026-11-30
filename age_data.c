@@ -265,7 +265,7 @@ void menu_age_data(Chainon_age *tete){
         }
 		 if (choix_usager != 0 &&
             (choix_usager < CONDUCTEUR ||
-             choix_usager > PIETON)) {
+             choix_usager > PIETON)) { //comme conducteur est le plus petit type d usager et pieton est le plus grand
 
             printf("Choix invalide.\n");
             continue;
