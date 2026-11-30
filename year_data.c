@@ -115,7 +115,11 @@ void afficher_stats_annee(StatAnnee tab[20], int annee)
 
     int indice = indiceAnnee(annee);
 
-    printf("\n**********STATISTIQUES DE L'ANNEE %d **********\n", annee);
+    printf("\n\033[1;36m");
+    printf("=======================================\n");
+    printf("          STATISTIQUES DE L'ANNEE %d\n", annee);
+    printf("=======================================\n");
+    printf("\033[0m");
 
     printf("Nombre d'accidents : %d\n", tab[indice].nb_accidents);
 
