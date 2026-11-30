@@ -210,16 +210,17 @@ void menu_age_data(Chainon_age *tete){
 		printf("***************************************\n");
         printf("          MENU AGE_DATA\n");
         printf("***************************************\n");
+		
 		printf("1. Consulter les statistiques par age\n");
         printf("0. Quitter\n");
+		
         printf("\nVotre choix : ");
 		
-		if (scanf("%d", &continuer) != 1) {
-            printf("Saisie invalide.\n");
-            while (getchar() != '\n'){
-            continuer = 1;
-			}
-            continue;
+		if (scanf("%d", &continuer) != 1) { // Vérifie que l'utilisateur a bien saisi un entier
+            printf("Saisie invalide.\n"); 
+            while (getchar() != '\n'); //Vide le buffer jusqu'au retour à la ligne (supprime la saisie incorrecte)
+            continuer = 1; 	//pour rester dans la boucle du menu
+            continue;		//recommence le menu
         }
 		if (continuer == 0) {
             printf("Retour au menu principal.\n");
