@@ -24,7 +24,6 @@ int min_val_2(int a, int b){
     if(a < b){
         return a;
 	}
-
 	else{
         return b;
 	}    
@@ -36,12 +35,11 @@ int max_val_3(int a, int b, int c){
 	if(b < max){
         max = b;
 	}
-
 	if(c < max){
         max = c;
 	}
 
-	return max;
+return max;
 }
 
 int min_val_3(int a, int b, int c){
@@ -50,12 +48,11 @@ int min_val_3(int a, int b, int c){
 	if(b < min){
         min = b;
 	}
-
 	if(c < min){
         min = c;
 	}
 
-	return min;
+return min;
 }
 
 int* cree_tab_year(int size) { 
@@ -69,7 +66,7 @@ int* cree_tab_year(int size) {
     return tab_stat;
 }
 
-	return vic;
+return vic;
 }
 
 int* cree_tab_year(int size) { 
