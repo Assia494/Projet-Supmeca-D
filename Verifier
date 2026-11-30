@@ -11,10 +11,10 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
     int afficher_hommes = (filtre_genre == 0 || filtre_genre == MASCULIN); //Si le filtre est égal à 0 (donc tous les genres) OU s'il est égal à MASCULIN, alors afficher_hommes vaut 1
     int afficher_femmes = (filtre_genre == 0 || filtre_genre == FEMININ);  
 
-    int nb_hommes, nb_femmes;                 // nb victimis masc/fem pour age du maillon en cours
+    int nb_hommes, nb_femmes;                  // nb victimes masc/fem pour age du maillon en cours
     int total_victimes_retenues = 0;          // victimes fem + masc 
-    int effectif_max = 0;                     //représente le plus grand effectif individuel parmi les deux côtés de la pyramide ( donc la maillon avec le plus d hommes ou de femmes ) 
-    NoeudAge *maillon;                       // parcours la liste chaînée 
+    int effectif_max = 0;                    //représente le plus grand effectif individuel parmi les deux côtés de la pyramide ( donc la maillon avec le plus d hommes ou de femmes ) 
+    NoeudAge *maillon;                      // parcours la liste chaînée 
 
     if (tete == NULL) {
         printf("Aucune donnee a afficher car liste vide.\n");
@@ -23,36 +23,53 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
 
     // 1er passage : calcule total des victimes retenues et plus grand effectif (effectif_max)
     for (maillon = tete; maillon != NULL; maillon = maillon->suivant) {
-        nb_hommes = 0;                        // on remet à 0 car on change de maillon donc d age (si on a calulcé pr les 18 ans et qu on passe a 19 on veut pas garder ceux de 18 dans nos compteurs pour 19ans)
-        nb_femmes = 0;                        //idem
+        nb_hommes = 0;                 // on remet à 0 car on change de maillon donc d age (si on a calulcé pr les 18 ans et qu on passe a 19 on veut pas garder ceux de 18 dans nos compteurs pour 19ans)
+        nb_femmes = 0;                //idem
 
-        for (int type_usager = CONDUCTEUR; type_usager <= PIETON; type_usager++) {
-            if (filtre_usager == 0 || filtre_usager == type_usager) {
-                if (afficher_hommes) nb_hommes += maillon->compteurs[MASCULIN][type_usager];
+        for (int type_usager = CONDUCTEUR; type_usager <= PIETON; type_usager++) {              //parcours diff. type usager car valeurs consecutives de conducteur a pieton (de 0 a 2)
+            if (filtre_usager == 0 || filtre_usager == type_usager) {                          // si filtre_usager == 0 -> on veut tous les usagers sinon on conserve que le type usager correspondant 
+                if (afficher_hommes) nb_hommes += maillon->compteurs[MASCULIN][type_usager];  // on additionne les compteurs des types d'usagers qui sont retenus par le filtre
                 if (afficher_femmes) nb_femmes += maillon->compteurs[FEMININ][type_usager];
             }
         }
 
-        total_victimes_retenues += nb_hommes + nb_femmes;
+        total_victimes_retenues += nb_hommes + nb_femmes;             // servira à calculer les pourcentages dans la pyramide
 
-        if (nb_hommes > effectif_max) effectif_max = nb_hommes;
-        if (nb_femmes > effectif_max) effectif_max = nb_femmes;
+        if (nb_hommes > effectif_max) effectif_max = nb_hommes;     //on compare nos effectif avec nos max actuels on remplace le max si effectif est plus grand 
+        if (nb_femmes > effectif_max) effectif_max = nb_femmes;    //idem
     }
 
-    if (total_victimes_retenues == 0) {
-        printf("Aucune victime ne correspond a ces filtres.\n");
+    if (total_victimes_retenues == 0) {                         // aucune victime ne correspond aux filtres séléctionnés
+        printf("Aucune victime ne correspond a ces filtres.\n");  
         return;
     }
 
-    /* ---- En-tete ---- */
+   //En tete : affiche info de séléction
     printf("\n********** PYRAMIDE DES AGES **********\n");
-    printf("Genre  : %s\n", filtre_genre == MASCULIN ? "hommes" :
-                            filtre_genre == FEMININ  ? "femmes" : "tous");
-    printf("Usager : %s\n", filtre_usager == CONDUCTEUR ? "conducteurs" :
-                            filtre_usager == PASSAGER   ? "passagers"   :
-                            filtre_usager == PIETON     ? "pietons"     : "tous");
-    printf("Victimes retenues : %d\n\n", total_victimes_retenues);
-    printf("%7s%-*s Age %-*s\n", "", LARGEUR_MAX_BARRE, "HOMMES", LARGEUR_MAX_BARRE, "FEMMES");
+
+    if (filtre_genre == MASCULIN) {
+        printf("Genre : hommes\n");
+    }
+    else if (filtre_genre == FEMININ) {
+        printf("Genre : femmes\n");
+    }
+    else {
+        printf("Genre : tous\n");
+    }
+
+
+    if (filtre_usager == CONDUCTEUR) {
+        printf("Usager : conducteurs\n");
+    }
+    else if (filtre_usager == PASSAGER) {
+        printf("Usager : passagers\n");
+    }
+    else {
+        printf("Usager : piétons\n");
+    }
+
+    printf("Victimes retenues : %d\n\n", total_victimes_retenues);  
+    printf("%7s%-*s Age %-*s\n", "", LARGEUR_MAX_BARRE, "HOMMES", LARGEUR_MAX_BARRE, "FEMMES");    //%7s : affiche une chaîne sur une largeur de 7 caractères ; %-*s : affiche une chaîne sur une largeur définie par un argument, alignée à gauche ;LARGEUR_MAX_BARRE : donne la largeur utilisée pour les colonnes des barres.
 
     /* ---- 2e passage : une ligne par age ---- */                                      // on fait 2 passages car on ne peut pas savoir dès le premier, lequel est le plus grand : 1er passage calcule les totaux et trouve la valeur maximale pour calibrer les barres et le 2e affiche réellement la pyramide 
     for (maillon = tete; maillon != NULL; maillon = maillon->suivant) {
@@ -67,30 +84,29 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
         }
 
         if (nb_hommes == 0 && nb_femmes == 0) {
-            continue;                        /* aucune victime a cet age : on saute la ligne */
+            continue;                              // sauter les âges sans victimes cad on abandnne le traitement du maillon présent pour passer au suivant
         }
 
-        double pourcentage_hommes = 100.0 * nb_hommes / total_victimes_retenues;
+        double pourcentage_hommes = 100.0 * nb_hommes / total_victimes_retenues;   // calcul pourcentages  pourcentages sont calculés par rapport au total général retenu, pas par rapport au total des hommes ou au total des femmes séparément
         double pourcentage_femmes = 100.0 * nb_femmes / total_victimes_retenues;
 
-        int longueur_barre_hommes = nb_hommes * LARGEUR_MAX_BARRE / effectif_max;
+        int longueur_barre_hommes = nb_hommes * LARGEUR_MAX_BARRE / effectif_max;  // permet de calculer la longueur de la barre (le max a 30 # on calcule par proportionnalité)
         int longueur_barre_femmes = nb_femmes * LARGEUR_MAX_BARRE / effectif_max;
 
-        /* Une valeur non nulle a toujours au moins un '#' visible */
-        if (nb_hommes > 0 && longueur_barre_hommes == 0) longueur_barre_hommes = 1;
+        if (nb_hommes > 0 && longueur_barre_hommes == 0) longueur_barre_hommes = 1;    //Si l'effectif est supérieur à zéro, mais que la longueur calculée est zéro, on lui donne une longueur de 1 
         if (nb_femmes > 0 && longueur_barre_femmes == 0) longueur_barre_femmes = 1;
 
-        /* Cote hommes : pourcentage, espaces de remplissage, puis barre vers le centre */
-        printf("%5.2f%% ", pourcentage_hommes);
-        printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_hommes, "");
+        //afficher les hommes a gauche
+        printf("%5.2f%% ", pourcentage_hommes);                         // .2f : nbr decimal 2 chiffres apres la virgules et %% indique qu'on veut afficher un pourcentage littéral 
+        printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_hommes, "");  // sert à placer des espaces avant la barre, afin que la barre des hommes soit alignée vers le centre.
         for (int i = 0; i < longueur_barre_hommes; i++) {
             putchar('#');
         }
 
-        /* Age au centre */
-        printf(" %3d ", maillon->age);
+        //Age au centre 
+        printf(" %3d ", maillon->age);    //%3d : réserve une largeur de 3 caractères pour l'entier pr de mieux aligner les âges
 
-        /* Cote femmes : barre, espaces de remplissage, puis pourcentage */
+        // Côté femmes : barre, espaces de remplissage, puis pourcentage 
         for (int i = 0; i < longueur_barre_femmes; i++) {
             putchar('#');
         }
