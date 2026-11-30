@@ -8,7 +8,7 @@ noi
 //afficher hommes a gauche et femme a droite, l'âge au centre, le pourcentage et une barre de # proportionnelle au nombre de victimes
 
 void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager) {    //debut de la liste chaînée des âge, selectionne homme/femme/tlm, selectionne conducteur/pieteon/passager/tlm
-    int afficher_hommes = (filtre_genre == 0 || filtre_genre == MASCULIN); //Si le filtre est égal à 0 (donc tous les genres) OU s'il est égal à MASCULIN, alors afficher_hommes vaut 1
+    int afficher_hommes = (filtre_genre == 0 || filtre_genre == MASCULIN);           //Si le filtre est égal à 0 (donc tous les genres) OU s'il est égal à MASCULIN, alors afficher_hommes vaut 1
     int afficher_femmes = (filtre_genre == 0 || filtre_genre == FEMININ);  
 
     int nb_hommes, nb_femmes;                  // nb victimes masc/fem pour age du maillon en cours
@@ -74,7 +74,7 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
     printf("Victimes retenues : %d\n\n", total_victimes_retenues);  
     printf("%7s%-*s Age %-*s\n", "", LARGEUR_MAX_BARRE, "HOMMES", LARGEUR_MAX_BARRE, "FEMMES");    //%7s : affiche une chaîne sur une largeur de 7 caractères ; %-*s : affiche une chaîne sur une largeur définie par un argument, alignée à gauche ;LARGEUR_MAX_BARRE : donne la largeur utilisée pour les colonnes des barres.
 
-    /* ---- 2e passage : une ligne par age ---- */                                      // on fait 2 passages car on ne peut pas savoir dès le premier, lequel est le plus grand : 1er passage calcule les totaux et trouve la valeur maximale pour calibrer les barres et le 2e affiche réellement la pyramide 
+    /* ---- 2e passage : une ligne par age ---- */                         // on fait 2 passages car on ne peut pas savoir dès le premier, lequel est le plus grand : 1er passage calcule les totaux et trouve la valeur maximale pour calibrer les barres et le 2e affiche réellement la pyramide 
     for (maillon = tete; maillon != NULL; maillon = maillon->suivant) {
         nb_hommes = 0;
         nb_femmes = 0;
@@ -90,18 +90,18 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
             continue;                              // sauter les âges sans victimes cad on abandnne le traitement du maillon présent pour passer au suivant
         }
 
-        double pourcentage_hommes = 100.0 * nb_hommes / total_victimes_retenues;   // calcul pourcentages  pourcentages sont calculés par rapport au total général retenu, pas par rapport au total des hommes ou au total des femmes séparément
+        double pourcentage_hommes = 100.0 * nb_hommes / total_victimes_retenues;         // calcul pourcentages  pourcentages sont calculés par rapport au total général retenu, pas par rapport au total des hommes ou au total des femmes séparément
         double pourcentage_femmes = 100.0 * nb_femmes / total_victimes_retenues;
 
-        int longueur_barre_hommes = nb_hommes * LARGEUR_MAX_BARRE / effectif_max;  // permet de calculer la longueur de la barre (le max a 30 # on calcule par proportionnalité)
+        int longueur_barre_hommes = nb_hommes * LARGEUR_MAX_BARRE / effectif_max;       // permet de calculer la longueur de la barre (le max a 30 # on calcule par proportionnalité)
         int longueur_barre_femmes = nb_femmes * LARGEUR_MAX_BARRE / effectif_max;
 
         if (nb_hommes > 0 && longueur_barre_hommes == 0) longueur_barre_hommes = 1;    //Si l'effectif est supérieur à zéro, mais que la longueur calculée est zéro, on lui donne une longueur de 1 
         if (nb_femmes > 0 && longueur_barre_femmes == 0) longueur_barre_femmes = 1;
 
         //afficher les hommes a gauche
-        printf("%5.2f%% ", pourcentage_hommes);                         // .2f : nbr decimal 2 chiffres apres la virgules et %% indique qu'on veut afficher un pourcentage littéral 
-        printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_hommes, "");  // sert à placer des espaces avant la barre, afin que la barre des hommes soit alignée vers le centre.
+        printf("%5.2f%% ", pourcentage_hommes);                                       // .2f : nbr decimal 2 chiffres apres la virgules et %% indique qu'on veut afficher un pourcentage littéral 
+        printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_hommes, "");                // sert à placer des espaces avant la barre, afin que la barre des hommes soit alignée vers le centre.
         for (int i = 0; i < longueur_barre_hommes; i++) {
             putchar('#');
         }
