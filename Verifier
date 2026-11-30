@@ -45,7 +45,13 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
     }
 
    //En tete : affiche info de séléction
-    printf("\n********** PYRAMIDE DES AGES **********\n");
+   // printf("\n****************************** PYRAMIDE DES AGES *********************************\n");
+ 
+    printf("\n\033[1;36m");
+    printf("=======================================\n");
+    printf("          PYRAMIDE DES AGES\n");
+    printf("=======================================\n");
+    printf("\033[0m");
 
     if (filtre_genre == MASCULIN) {
         printf("Genre : hommes\n");
@@ -100,7 +106,7 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
         if (nb_femmes > 0 && longueur_barre_femmes == 0) longueur_barre_femmes = 1;
 
         //afficher les hommes a gauche
-        printf("%5.2f%% ", pourcentage_hommes);                                       // .2f : nbr decimal 2 chiffres apres la virgules et %% indique qu'on veut afficher un pourcentage littéral 
+        printf("%5.2f%% ", pourcentage_hommes);                                       // %.2f affiche 2 chiffres après la virgule, %% affiche le symbole % 
         printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_hommes, "");                // sert à placer des espaces avant la barre, afin que la barre des hommes soit alignée vers le centre.
         for (int i = 0; i < longueur_barre_hommes; i++) {
             putchar('#');
@@ -117,7 +123,7 @@ void afficher_pyramide_ages(NoeudAge *tete, int filtre_genre, int filtre_usager)
         printf(" %5.2f%%\n", pourcentage_femmes);
     }
 
-    printf("\n***************************************\n");
+    printf("\n***************************************************************\n");
 }
 
 
