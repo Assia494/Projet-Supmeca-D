@@ -173,7 +173,7 @@ Noeud_AVL* insertion_AVL(Noeud_AVL* noeud, unsign long long  cle, LigneCSV ligne
 	return  equilibrer(noeud, cle);
 }
 
-Noeud_AVL* rechercher_AVL(Noeud_AVL* noeud, unsign long long  cle){
+Noeud_AVL* rechercher_accidents(Noeud_AVL* noeud, unsign long long  cle){
 	exit_if_null_pointer(noeud); 
 	
 	if(noeud->cle_accident == cle){
@@ -195,7 +195,7 @@ Noeud_AVL* rechercher_AVL(Noeud_AVL* noeud, unsign long long  cle){
     return rechercher_AVL( noeud, cle);
 }
 
-void afficher_details_accident(Noeud_AVL* noeud,  unsign long long  cle){
+void afficher_details_accidents(Noeud_AVL* noeud,  unsign long long  cle){
     Noeud_AVL* noeud_recherche =  rechercher_AVL( noeud, cle);
 	Vehicule* courant_vehicule = noeud_recherche->vehicule;
 	
