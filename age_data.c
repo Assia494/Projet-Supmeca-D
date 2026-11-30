@@ -120,9 +120,9 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
     }
 
    //En tete : affiche info de séléction
-   // printf("\n****************************** PYRAMIDE DES AGES *********************************\n");
+   // printf("\n****************************** PYRAMIDE DES AGES *********************************\n"); moche
  
-    printf("\n\033[1;36m");
+    printf("\n\033[1;36m");                          
     printf("=======================================\n");
     printf("          PYRAMIDE DES AGES\n");
     printf("=======================================\n");
