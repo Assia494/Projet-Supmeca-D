@@ -206,11 +206,11 @@ void menu_age_data(Chainon_age *tete){
 	int choix_usager;
 	int continuer = 1;
 	while(continuer){
-		printf("\n");
+		printf("\n\033[1;36m");
 		printf("***************************************\n");
         printf("          MENU AGE_DATA\n");
         printf("***************************************\n");
-		
+		printf("\033[0m");
 		printf("1. Consulter les statistiques par age\n");
         printf("0. Quitter\n");
 		
