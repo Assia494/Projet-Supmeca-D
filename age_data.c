@@ -25,7 +25,7 @@ void liberer_liste_ages (Chainon_age* tete){
 }
 
 Chainon_age* inserer_ou_maj_age(Chainon_age *tete, LigneCSV ligne) {
-    int age = calculer_age(ligne.year, ligne.birth_year);
+    int age = calcul_age(ligne.year, ligne.birth_year);
 	Chainon_age **ptete = &tete;
 	Chainon_age *courant;
 
