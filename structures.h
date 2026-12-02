@@ -80,7 +80,7 @@ typedef struct vehicule {
 typedef struct noeud_AVL {
     unsigned long long cle_accident;
     Vehicule* vehicule;
-    int hauteur;
+    int equilibre;                 /* hauteur(fd) - hauteur(fg) */
     struct noeud_AVL* fg;
     struct noeud_AVL* fd;
 } Noeud_AVL;
