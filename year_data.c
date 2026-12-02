@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include "year_data.h"
-#include "csv_parser.h"
-#include "initialisation.h"
 
 void charger_year_data(const char *chemin_csv, StatAnnee tab[20]) {
 
