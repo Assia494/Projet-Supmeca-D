@@ -1,3 +1,4 @@
+#include "files.h"
 
 FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {
     fichier = fopen("cy_crash_tech_small.csv", "r+");
