@@ -110,3 +110,8 @@ void compter_gravite(Victime* v, StatAnnee* stats) {
         v = v->suivant;
     }
 }
+
+
+int indiceAnnee(int year) {
+    return year - ANNEE_MIN;
+}
