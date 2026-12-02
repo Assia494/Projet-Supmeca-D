@@ -198,7 +198,10 @@ Noeud_AVL* rechercher_accidents(Noeud_AVL* noeud, unsign long long  cle){
 void afficher_details_accidents(Noeud_AVL* noeud,  unsign long long  cle){
     Noeud_AVL* noeud_recherche =  rechercher_AVL( noeud, cle);
 	Vehicule* courant_vehicule = noeud_recherche->vehicule;
-	
+	Victime* courant_victime = courant_vehicule->victime;
+	int num_vehicule = 1;
+	int num_victime = 1;
+		
 	if(noeud_recherche ){
         printf("Aucun accident trouvé pour la clé : %llu\n", cle);
 		return;
@@ -207,13 +210,23 @@ void afficher_details_accidents(Noeud_AVL* noeud,  unsign long long  cle){
 	if(courant_vehicule == NULL){
         printf("Aucun vehicule trouvé pour cette clé");
 	}
-	
-     printf("\n ===============================");
-	 printf("\n      DETAILS DE L'ACCIDENT     ");
-	 printf("\n ===============================");
-	 printf("Cle de l'accident : %llu\n", noeud_recherche->cle_accident);
 
+	if(courant_victime == NULL){
+        printf("Aucune victime enregistrée \n");
+	}
 	
+    printf("\n ===============================");
+	printf("\n      DETAILS DE L'ACCIDENT     ");
+	printf("\n ===============================");
+	printf("Cle de l'accident : %llu\n", noeud_recherche->cle_accident);
+    
+	while(courant_vehicule != NULL){
+        printf("\n -> Véhicule #%d (ID: %d)\n", num_vehicule++, courant_vehicule->vehicule_id);
+
+		while(courant_victime != NULL){
+            printf("    *Victime #%d | gravité : %d | Age : %d | Genre : %d\n*", num_victime++,   );
+		}
+	}
 }
 
 
