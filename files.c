@@ -1,7 +1,6 @@
-#include "files.h"
 
 FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {
-    fichier = fopen("cy_crash_tech_small.csv", "r+");
+    FILE* fichier = fopen("cy_crash_tech_small.csv", "r+");
     
     if (fichier == NULL){
       printf("Ouverture du fichier impossible\n");
@@ -21,26 +20,31 @@ int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {
     }
 
     if (fgets(buffer, sizeof(buffer), fichier) == NULL) {
-        return 0; /* Fin de fichier (EOF) ou erreur de lecture */
+        return 0; 
     }
 
-    /* Supprime le retour à la ligne (\n ou \r\n) en fin de chaîne */
+    
     buffer[strcspn(buffer, "\n")] = '\0';
 
-    /* Ignore les lignes vides éventuelles */
-    if (buffer[0] == '\0') {
-        return lire_ligne_csv(fichier, donnees);
+    while(fgets(buffer, sizeof(buffer), fichier) !=NULL){
+        buffer[strcspn(buffer, "\r\n")] = '\0';
+        if(buffer[0] != '0'){
+            break;
+        }
+        if(feof(fichier)){
+            return 0;
+        }
     }
+   
 
-    /* Découpage des 9 debut_colonne séparés par ';' */
-    char *debut_colonne;                                                          // pointe sur le debut de la colonne en cours de lecture
-    char *courant = buffer;                                               // avance dans buffer au fur et à meusure qu'on decope les points virgules
+    
+    char *debut_colonne;                                                          
+    char *courant = buffer;                                              
     int index_colonne = 0;
 
-    /* Initialisation par défaut */
     donnees->year = 0;
-    donnees->collision_id[0] = '\0';
-    donnees->vehicle_id[0] = '\0';
+    donnees->collision_id[0] = 0;
+    donnees->vehicle_id[0] = 0;
     donnees->location = 0;
     donnees->user_type = 0;
     donnees->severity = 0;
@@ -116,5 +120,5 @@ int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {
 int calcul_age(Victime *v, year_collision_id *annee_col){
     exit_if_null_pointer(v);
     exit_if_null_pointer(annee_col);
-    return annee_col - v->birth_year;
+    return annee_col->year - v->birth_year;
 }
