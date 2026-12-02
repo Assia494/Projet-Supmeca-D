@@ -195,7 +195,10 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
             putchar('#');
         }
         printf("%*s", LARGEUR_MAX_BARRE - longueur_barre_femmes, "");
-        printf(" %5.2f%%\n", pourcentage_femmes);
+        printf(" %5.2f%%\n", pourcentage_femmes);      /* affiche un nombre à virgule flottante 
+															(float ou double) avec 2 chiffres après la virgule, 
+															sur une largeur minimale totale de 5 caractères 
+															(espaces ajoutés à gauche si le nombre est plus court, point décimal compris).*/
     }
 
     printf("\n***************************************************************\n");
