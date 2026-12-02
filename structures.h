@@ -4,6 +4,7 @@
     #include <stdio.h>
     #include <string.h>
     #include <stdlib.h>
+    #include <errno.h>
 
     #define SIZE 20
     #define TAILLE_LIGNE_MAX 512
