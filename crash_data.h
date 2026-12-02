@@ -4,5 +4,6 @@
     #include "structure.h"
     #include "initialisation.h"
 
+    Victime* creer_victime(LigneCSV ligne);
 
 #endif
