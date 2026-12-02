@@ -1,4 +1,4 @@
-    #ifndef UTILE_H
+    #ifndef UTILES_H
 
         #include "structures.h"
 
