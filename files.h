@@ -4,8 +4,8 @@
     #include "structures.h"
     #include "initialisation.h"
 
-    FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+);
+    FILE* openFile(const char* chemin);
     int lire_ligne_csv(FILE *fichier, LigneCSV *donnees);
-    int calcul_age(Victime *v, year_collision_id *annee_col);
+    int calcul_age(int annee_accident, int annee_naissance);
 
-    #endif
+#endif
