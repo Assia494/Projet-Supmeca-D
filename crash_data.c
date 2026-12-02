@@ -20,11 +20,14 @@ Victime* creer_victime(LigneCSV ligne) {
     return v;
 }
 
+
 Victime* ajouter_victime(Victime* tete, LigneCSV ligne) {
     Victime* v = creer_victime(ligne);
     v->suivant = tete;
+
     return v;
 }
+
 
 void liberer_victime(Victime* tete) {
     while (tete != NULL) {
@@ -36,7 +39,7 @@ void liberer_victime(Victime* tete) {
 
 
 
-Vehicule* creer_vehicule(int id, int purpose) {
+Vehicule* creer_vehicule(const char* id, int purpose) {
     Vehicule* v = malloc(sizeof(Vehicule));
 
     if (v == NULL) {
@@ -44,7 +47,8 @@ Vehicule* creer_vehicule(int id, int purpose) {
         exit(EXIT_FAILURE);
     }
 
-    v->vehicule_id = id;
+    strncpy(v->vehicule_id, id, TAILLE_ID_VEHICULE - 1);
+    v->vehicule_id[TAILLE_ID_VEHICULE - 1] = '\0';
     v->purpose = purpose;
     v->victime = NULL;
     v->suivant = NULL;
@@ -52,14 +56,17 @@ Vehicule* creer_vehicule(int id, int purpose) {
     return v;
 }
 
+
 Vehicule* trouver_ajouter_vehicule(Vehicule** tete, LigneCSV ligne) {
     Vehicule* courant = *tete;
 
     while (courant != NULL) {
-        if (courant->vehicule_id == ligne.vehicule_id) {
+
+        if (strcmp(courant->vehicule_id, ligne.vehicule_id) == 0) {
             courant->victime = ajouter_victime(courant->victime, ligne);
             return courant;
         }
+
         courant = courant->suivant;
     }
 
@@ -70,6 +77,7 @@ Vehicule* trouver_ajouter_vehicule(Vehicule** tete, LigneCSV ligne) {
 
     return nouveau;
 }
+
 
 void liberer_vehicule(Vehicule* tete) {
     while (tete != NULL) {
@@ -89,115 +97,181 @@ unsigned long long creer_cle_accident(int annee, int id) {
 
 
 
-int hauteur_AVL(Noeud_AVL* n) {
-    return (n == NULL) ? 0 : n->hauteur;
-}
+/* ============================================================
+   AVL (d'apres le cours Info3 - AVL)
+   equilibre = hauteur sous-arbre droit - hauteur sous-arbre gauche
+   ============================================================ */
 
-int max_hauteur(int a, int b) {
-    return (a > b) ? a : b;
-}
-
-int facteur_equilibre(Noeud_AVL* n) {
-    if (n == NULL) return 0;
-    return hauteur_AVL(n->fg) - hauteur_AVL(n->fd);
-}
-
+/* Cree un noeud : pas de fils, donc equilibre = 0 */
 Noeud_AVL* creer_noeud_AVL(unsigned long long cle) {
     Noeud_AVL* n = malloc(sizeof(Noeud_AVL));
-
-    if (n == NULL) {
-        fprintf(stderr, "Erreur allocation AVL\n");
-        exit(EXIT_FAILURE);
-    }
+    exit_if_null_pointer(n);
 
     n->cle_accident = cle;
     n->vehicule = NULL;
-    n->hauteur = 1;
+    n->equilibre = 0;
     n->fg = NULL;
     n->fd = NULL;
 
     return n;
 }
 
-Noeud_AVL* rotation_droite(Noeud_AVL* y) {
-    Noeud_AVL* x = y->fg;
-    Noeud_AVL* t = x->fd;
 
-    x->fd = y;
-    y->fg = t;
+/* Rotation simple a gauche : le fils droit (pivot) remonte */
+Noeud_AVL* rotationGauche(Noeud_AVL* a) {
+    Noeud_AVL* pivot;
+    int eq_a, eq_p;
 
-    y->hauteur = 1 + max_hauteur(hauteur_AVL(y->fg), hauteur_AVL(y->fd));
-    x->hauteur = 1 + max_hauteur(hauteur_AVL(x->fg), hauteur_AVL(x->fd));
+    pivot = a->fd;
+    a->fd = pivot->fg;
+    pivot->fg = a;
 
-    return x;
-}
+    eq_a = a->equilibre;
+    eq_p = pivot->equilibre;
 
-Noeud_AVL* rotation_gauche(Noeud_AVL* x) {
-    Noeud_AVL* y = x->fd;
-    Noeud_AVL* t = y->fg;
+    a->equilibre = eq_a - max_val_2(eq_p, 0) - 1;
+    pivot->equilibre = min_val_3(eq_a - 2, eq_a + eq_p - 2, eq_p - 1);
 
-    y->fg = x;
-    x->fd = t;
+    a = pivot;
 
-    x->hauteur = 1 + max_hauteur(hauteur_AVL(x->fg), hauteur_AVL(x->fd));
-    y->hauteur = 1 + max_hauteur(hauteur_AVL(y->fg), hauteur_AVL(y->fd));
-
-    return y;
-}
-
-Noeud_AVL* equilibrer(Noeud_AVL* n) {
-    if (n == NULL) return NULL;
-
-    int eq = facteur_equilibre(n);
-
-    if (eq > 1) {
-        if (facteur_equilibre(n->fg) < 0)
-            n->fg = rotation_gauche(n->fg);
-        return rotation_droite(n);
-    }
-
-    if (eq < -1) {
-        if (facteur_equilibre(n->fd) > 0)
-            n->fd = rotation_droite(n->fd);
-        return rotation_gauche(n);
-    }
-
-    return n;
+    return a;
 }
 
 
+/* Rotation simple a droite : le fils gauche (pivot) remonte */
+Noeud_AVL* rotationDroite(Noeud_AVL* a) {
+    Noeud_AVL* pivot;
+    int eq_a, eq_p;
 
-Noeud_AVL* insertion_AVL(Noeud_AVL* n, unsigned long long cle, LigneCSV ligne) {
-    if (n == NULL) {
-        n = creer_noeud_AVL(cle);
-        n->vehicule = trouver_ajouter_vehicule(&n->vehicule, ligne);
-        return n;
+    pivot = a->fg;
+    a->fg = pivot->fd;
+    pivot->fd = a;
+
+    eq_a = a->equilibre;
+    eq_p = pivot->equilibre;
+
+    a->equilibre = eq_a - min_val_2(eq_p, 0) + 1;
+    pivot->equilibre = max_val_3(eq_a + 2, eq_a + eq_p + 2, eq_p + 1);
+
+    a = pivot;
+
+    return a;
+}
+
+
+/* Double rotation gauche : rotation droite du fils droit, puis rotation gauche */
+Noeud_AVL* doubleRotationGauche(Noeud_AVL* a) {
+    a->fd = rotationDroite(a->fd);
+
+    return rotationGauche(a);
+}
+
+
+/* Double rotation droite : rotation gauche du fils gauche, puis rotation droite */
+Noeud_AVL* doubleRotationDroite(Noeud_AVL* a) {
+    a->fg = rotationGauche(a->fg);
+
+    return rotationDroite(a);
+}
+
+
+/* Choisit la rotation selon l'equilibre du noeud et de son fils */
+Noeud_AVL* equilibrerAVL(Noeud_AVL* a) {
+
+    if (a->equilibre >= 2) {
+        /* sous-arbre droit plus profond */
+
+        if (a->fd->equilibre >= 0) {
+            return rotationGauche(a);
+        }
+        else {
+            return doubleRotationGauche(a);
+        }
     }
 
-    if (cle < n->cle_accident)
-        n->fg = insertion_AVL(n->fg, cle, ligne);
+    else if (a->equilibre <= -2) {
+        /* sous-arbre gauche plus profond */
 
-    else if (cle > n->cle_accident)
-        n->fd = insertion_AVL(n->fd, cle, ligne);
+        if (a->fg->equilibre <= 0) {
+            return rotationDroite(a);
+        }
+        else {
+            return doubleRotationDroite(a);
+        }
+    }
+
+    return a;
+}
+
+
+/* Insere la ligne dans l'AVL.
+   h : difference d'equilibre (1 si la hauteur du sous-arbre a augmente, 0 sinon) */
+Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, int* h) {
+
+    if (a == NULL) {
+        /* nouvel accident */
+
+        *h = 1;
+        a = creer_noeud_AVL(cle);
+        trouver_ajouter_vehicule(&a->vehicule, ligne);
+
+        return a;
+    }
+
+    else if (cle < a->cle_accident) {
+
+        a->fg = insertionAVL(a->fg, cle, ligne, h);
+        *h = -*h;
+        /* difference de -1 si on insere a gauche */
+    }
+
+    else if (cle > a->cle_accident) {
+
+        a->fd = insertionAVL(a->fd, cle, ligne, h);
+    }
 
     else {
-        trouver_ajouter_vehicule(&n->vehicule, ligne);
-        return n;
+        /* accident deja present : on ajoute la victime */
+
+        trouver_ajouter_vehicule(&a->vehicule, ligne);
+        *h = 0;
+
+        return a;
     }
 
-    n->hauteur = 1 + max_hauteur(hauteur_AVL(n->fg), hauteur_AVL(n->fd));
+    if (*h != 0) {
+        /* s'il y a changement... */
 
-    return equilibrer(n);
+        a->equilibre = a->equilibre + *h;
+        /* ... mise a jour de l'equilibre */
+
+        a = equilibrerAVL(a);
+
+        if (a->equilibre == 0) {
+            /* arbre de nouveau equilibre : */
+
+            *h = 0;
+            /* ses ancetres ne changent pas */
+        }
+        else {
+            *h = 1;
+        }
+    }
+
+    return a;
 }
 
 
 
 Noeud_AVL* rechercher_accident(Noeud_AVL* n, unsigned long long cle) {
-    if (n == NULL || n->cle_accident == cle)
-        return n;
 
-    if (cle < n->cle_accident)
+    if (n == NULL || n->cle_accident == cle) {
+        return n;
+    }
+
+    if (cle < n->cle_accident) {
         return rechercher_accident(n->fg, cle);
+    }
 
     return rechercher_accident(n->fd, cle);
 }
@@ -205,61 +279,252 @@ Noeud_AVL* rechercher_accident(Noeud_AVL* n, unsigned long long cle) {
 
 
 Noeud_AVL* charger_crash_data(const char* chemin_csv) {
-    FILE* fichier = fopen(chemin_csv, "r");
-
-    if (fichier == NULL) {
-        perror("Erreur ouverture CSV");
-        return NULL;
-    }
+    FILE* fichier = openFile(chemin_csv);
+    /* quitte le programme si echec */
 
     Noeud_AVL* racine = NULL;
     LigneCSV ligne;
     int resultat;
 
     while ((resultat = lire_ligne_csv(fichier, &ligne)) != 0) {
-        if (resultat == -1)
+
+        if (resultat == -1) {
+            /* ligne mal formee : ignoree */
             continue;
+        }
 
-        if (ligne.year < 2005 || ligne.year > 2024 ||
-            ligne.collision_id < 0 || ligne.vehicule_id < 0)
+        if (!verif_year(ligne.year, ANNEE_MIN, ANNEE_MAX) ||
+            ligne.collision_id < 0 || ligne.vehicule_id[0] == '\0') {
+
             continue;
+        }
 
-        unsigned long long cle =
-            creer_cle_accident(ligne.year, ligne.collision_id);
+        unsigned long long cle = creer_cle_accident(ligne.year, ligne.collision_id);
 
-        racine = insertion_AVL(racine, cle, ligne);
+        int h = 0;
+
+        racine = insertionAVL(racine, cle, ligne, &h);
     }
 
     fclose(fichier);
+
     return racine;
 }
 
 
 
-void afficher_details_accidents(Noeud_AVL* n) {
+/* Fonctions d'affichage : affichent le texte correspondant a un code */
+void afficher_trajet(int purpose) {
+
+    switch (purpose) {
+
+        case 1: {
+            printf("Domicile - travail");
+            break;
+        }
+
+        case 2: {
+            printf("Domicile - ecole");
+            break;
+        }
+
+        case 3: {
+            printf("Courses");
+            break;
+        }
+
+        case 4: {
+            printf("Deplacement professionnel");
+            break;
+        }
+
+        case 5: {
+            printf("Loisirs");
+            break;
+        }
+
+        default: {
+            if (purpose >= 6) {
+                printf("Autre");
+            }
+            
+            else {
+                printf("Non renseigne");
+            }
+
+            break;
+        }
+    }
+}
+
+
+void afficher_gravite(int severity) {
+
+    switch (severity) {
+
+        case INDEMNE: {
+            printf("Indemne");
+            break;
+        }
+
+        case TUE: {
+            printf("Tue");
+            break;
+        }
+
+        case BLESSE_GRAVE: {
+            printf("Blesse grave");
+            break;
+        }
+
+        case BLESSE_LEGER: {
+            printf("Blesse leger");
+            break;
+        }
+
+        default: {
+            printf("Inconnue");
+            break;
+        }
+    }
+}
+
+
+/* %-10s : texte aligne a gauche sur 10 caracteres pour former des colonnes */
+void afficher_genre(int gender) {
+
+    if (gender == MASCULIN) {
+        printf("%-10s", "Homme");
+    }
+
+    else if (gender == FEMININ) {
+        printf("%-10s", "Femme");
+    }
+
+    else {
+        printf("%-10s", "Non releve");
+    }
+}
+
+
+void afficher_usager(int user_type) {
+
+    if (user_type == CONDUCTEUR) {
+        printf("%-10s", "Conducteur");
+    }
+
+    else if (user_type == PASSAGER) {
+        printf("%-10s", "Passager");
+    }
+
+    else if (user_type == PIETON) {
+        printf("%-10s", "Pieton");
+    }
+
+    else {
+        printf("%-10s", "Inconnu");
+    }
+}
+
+
+
+void afficher_details_accident(Noeud_AVL* n) {
+
     if (n == NULL) {
-        printf("Accident introuvable.\n");
+        printf("Aucun accident ne correspond a cette recherche.\n");
         return;
     }
 
-    printf("\nAnnee : %u\n", (unsigned int)(n->cle_accident >> 32));
-    printf("Identifiant : %u\n", (unsigned int)n->cle_accident);
+    int annee = (int)(n->cle_accident >> 32);
+
+    printf("\n\033[1;36m");
+    printf("=======================================\n");
+    printf("   ACCIDENT %08u - ANNEE %d\n", (unsigned int)n->cle_accident, annee);
+    printf("=======================================\n");
+    printf("\033[0m");
 
     for (Vehicule* v = n->vehicule; v != NULL; v = v->suivant) {
-        printf("\nVehicule : %d\n", v->vehicule_id);
-        printf("Motif : %d\n", v->purpose);
+
+        printf("\nVehicule %s | Trajet : ", v->vehicule_id);
+        afficher_trajet(v->purpose);
+        printf("\n");
 
         for (Victime* p = v->victime; p != NULL; p = p->suivant) {
-            printf("  Usager : %d | Gravite : %d | Genre : %d\n",
-                   p->user_type, p->severity, p->gender);
+
+            int age = calcul_age(annee, p->birth_year);
+
+            printf("  - ");
+            afficher_usager(p->user_type);
+
+            if (age >= 0) {
+                printf(" | %3d ans | ", age);
+            }
+
+            else {
+                printf(" | age ?   | ");
+            }
+
+            afficher_genre(p->gender);
+            printf(" | ");
+            afficher_gravite(p->severity);
+            printf("\n");
         }
     }
 }
 
 
 
+void menu_crash_data(Noeud_AVL* racine) {
+
+    int choix = -1, annee, id;
+
+    do {
+        printf("\n===== MENU CRASH_DATA =====\n");
+        printf("1. Rechercher un accident\n");
+        printf("0. Quitter\n");
+        printf("Choix : ");
+
+        if (!lire_entier(&choix)) {
+            printf("Saisie invalide.\n");
+            choix = -1;
+            continue;
+        }
+
+        if (choix == 1) {
+
+            printf("Annee (%d-%d) : ", ANNEE_MIN, ANNEE_MAX);
+
+            if (!lire_entier(&annee) || !verif_year(annee, ANNEE_MIN, ANNEE_MAX)) {
+                printf("Annee invalide.\n");
+                continue;
+            }
+
+            printf("Identifiant de l'accident (collision_id) : ");
+
+            if (!lire_entier(&id) || id < 0) {
+                printf("Identifiant invalide.\n");
+                continue;
+            }
+
+            afficher_details_accident(
+                rechercher_accident(racine, creer_cle_accident(annee, id))
+            );
+        }
+
+        else if (choix != 0) {
+            printf("Choix invalide.\n");
+        }
+
+    } while (choix != 0);
+}
+
+
+
 void liberer_AVL(Noeud_AVL* n) {
-    if (n == NULL) return;
+
+    if (n == NULL) {
+        return;
+    }
 
     liberer_AVL(n->fg);
     liberer_AVL(n->fd);
