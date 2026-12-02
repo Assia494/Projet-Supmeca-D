@@ -6,7 +6,7 @@ Chainon_age *nouveau = malloc(sizeof(Chainon_age));
 	nouveau->age = age;
 	for (int i = 0; i < 3; i++) {
     	 for (int j = 0; j < 5; j++) {
-       	 	n->compteurs[i][j] = 0;
+       	 	nouveau->compteurs[i][j] = 0;
    		 }
     }
 	nouveau->suivant = NULL;
