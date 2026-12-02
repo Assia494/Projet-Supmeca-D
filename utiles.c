@@ -1,3 +1,5 @@
+#include "utiles.h" 
+
 int verifier_arguments(int argc, char **argv) {
     if (argc != 3 || argv[1] == NULL || argv[2] == NULL) {
         fprintf(stderr, "Erreur : arguments manquants ou en trop.\n");
