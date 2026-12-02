@@ -1,3 +1,4 @@
+#include "age_data.h"
 
 Chainon_age *creer_chainon_age(int age){
 Chainon_age *nouveau = malloc(sizeof(Chainon_age));
