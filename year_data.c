@@ -138,45 +138,98 @@ void afficher_stats_annee(StatAnnee tab[20], int annee)
 
 
 void afficher_extremes_annees(StatAnnee tab[NB_ANNEES]) {
-    int maxA=0, minA=0, maxM=0, minM=0, maxB=0, minB=0;
-    for (int i=1; i<NB_ANNEES; i++) {
-        if (tab[i].nb_accidents > tab[maxA].nb_accidents) maxA=i;
-        if (tab[i].nb_accidents < tab[minA].nb_accidents) minA=i;
-        if (tab[i].morts > tab[maxM].morts) maxM=i;
-        if (tab[i].morts < tab[minM].morts) minM=i;
-        int b = tab[i].blesses_graves + tab[i].blesses_legers;
-        int bmax = tab[maxB].blesses_graves + tab[maxB].blesses_legers;
-        int bmin = tab[minB].blesses_graves + tab[minB].blesses_legers;
-        if (b > bmax) maxB=i;
-        if (b < bmin) minB=i;
-    }
-    printf("\n===== ANNÉES EXTRÊMES =====\n");
-    printf("Accidents : maximum %d (%d), minimum %d (%d)\n",
-           ANNEE_MIN+maxA, tab[maxA].nb_accidents, ANNEE_MIN+minA, tab[minA].nb_accidents);
-    printf("Personnes tuées : maximum %d (%d), minimum %d (%d)\n",
-           ANNEE_MIN+maxM, tab[maxM].morts, ANNEE_MIN+minM, tab[minM].morts);
-    printf("Blessés (graves + légers) : maximum %d (%d), minimum %d (%d)\n",
-           ANNEE_MIN+maxB, tab[maxB].blesses_graves+tab[maxB].blesses_legers,
-           ANNEE_MIN+minB, tab[minB].blesses_graves+tab[minB].blesses_legers);
-}
 
+    int maxA = 0, minA = 0;
+    int maxM = 0, minM = 0;
+    int maxB = 0, minB = 0;
+
+    int blesses, maxBlesses, minBlesses;
+
+    for (int i = 1; i < NB_ANNEES; i++) {
+
+        // Nombre d'accidents
+        if (tab[i].nb_accidents > tab[maxA].nb_accidents) {
+            maxA = i;
+        }
+
+        if (tab[i].nb_accidents < tab[minA].nb_accidents) {
+            minA = i;
+        }
+
+        // Nombre de morts
+        if (tab[i].morts > tab[maxM].morts) {
+            maxM = i;
+        }
+
+        if (tab[i].morts < tab[minM].morts) {
+            minM = i;
+        }
+
+        // Nombre de blesses
+        blesses = tab[i].blesses_graves + tab[i].blesses_legers;
+
+        maxBlesses = tab[maxB].blesses_graves + tab[maxB].blesses_legers;
+        minBlesses = tab[minB].blesses_graves + tab[minB].blesses_legers;
+
+        if (blesses > maxBlesses) {
+            maxB = i;
+        }
+
+        if (blesses < minBlesses) {
+            minB = i;
+        }
+    }
+
+    printf("\n===== ANNEES EXTREMES =====\n");
+
+    printf("Accidents : maximum en %d (%d), minimum en %d (%d)\n",
+           ANNEE_MIN + maxA, tab[maxA].nb_accidents,
+           ANNEE_MIN + minA, tab[minA].nb_accidents);
+
+    printf("Morts : maximum en %d (%d), minimum en %d (%d)\n",
+           ANNEE_MIN + maxM, tab[maxM].morts,
+           ANNEE_MIN + minM, tab[minM].morts);
+
+    printf("Blesses : maximum en %d (%d), minimum en %d (%d)\n",
+           ANNEE_MIN + maxB,
+           tab[maxB].blesses_graves + tab[maxB].blesses_legers,
+           ANNEE_MIN + minB,
+           tab[minB].blesses_graves + tab[minB].blesses_legers);
+}
 
 
 
 void menu_year_data(StatAnnee tab[NB_ANNEES]) {
-    int choix;
-    for (;;) {
-        printf("\n===== MENU YEAR_DATA =====\n1. Consulter une année\n2. Afficher les extrêmes\n0. Retour\nChoix : ");
-        if (scanf("%d", &choix) != 1) { puts("Saisie invalide."); vider_buffer(); continue; }
-        vider_buffer();
-        if (choix == 0) return;
-        if (choix == 1) {
-            int annee;
-            printf("Année (2005-2024) : ");
-            if (scanf("%d", &annee) != 1) { puts("Saisie invalide."); vider_buffer(); continue; }
-            vider_buffer(); afficher_stats_annee(tab, annee);
-        } else if (choix == 2) afficher_extremes_annees(tab);
-        else puts("Choix invalide.");
-    }
-}
 
+    int choix;
+    int annee;
+
+    do {
+        printf("\n===== MENU YEAR_DATA =====\n");
+        printf("1. Consulter une annee\n");
+        printf("2. Afficher les extremes\n");
+        printf("0. Retour\n");
+        printf("Choix : ");
+
+        scanf("%d", &choix);
+        vider_buffer();
+
+        if (choix == 1) {
+
+            printf("Annee (2005-2024) : ");
+            scanf("%d", &annee);
+            vider_buffer();
+
+            afficher_stats_annee(tab, annee);
+        }
+
+        else if (choix == 2) {
+            afficher_extremes_annees(tab);
+        }
+
+        else if (choix != 0) {
+            printf("Choix invalide.\n");
+        }
+
+    } while (choix != 0);
+}
