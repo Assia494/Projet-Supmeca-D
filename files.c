@@ -1,7 +1,7 @@
 #include "files.h"
 
-FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {         //bien verifier files
-    FILE* fichier = fopen("cy_crash_tech_small.csv", "r+");
+FILE* openFile(const char* chemin) {         //bien verifier files
+    FILE* fichier = fopen(chemin, "r");
     
     if (fichier == NULL){
       printf("Ouverture du fichier impossible\n");
