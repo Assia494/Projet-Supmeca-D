@@ -5,5 +5,6 @@
     #include "initialisation.h"
 
     Victime* creer_victime(LigneCSV ligne);
+    Vehicule* creer_vehicule(int vehicule_id, int purpose)
 
 #endif
