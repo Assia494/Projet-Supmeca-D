@@ -8,13 +8,12 @@ Chainon_age *nouveau = malloc(sizeof(Chainon_age));
        	 	n->compteurs[i][j] = 0;
    		 }
     }
-    n->suivant = NULL;
 	nouveau->suivant = NULL;
 	return nouveau;
 }
 
 void liberer_liste_ages (Chainon_age* tete){
-    Chainon_age courant = tete;
+    Chainon_age* courant = tete;
 	Chainon_age* suivant = NULL;
 
 	while(courant != NULL){
@@ -27,20 +26,20 @@ void liberer_liste_ages (Chainon_age* tete){
 Chainon_age* inserer_ou_maj_age(Chainon_age *tete, LigneCSV ligne) {
     int age = calculer_age(ligne.year, ligne.birth_year);
 	Chainon_age **ptete = &tete;
-	Chainon_age *courant = *ptete ;
+	Chainon_age *courant;
 
-    /* Donnee incoherente (annee de naissance apres l'accident, etc.) : on ignore */
+    
     if (age < 0) {
         return tete;
     }
 
-    /* Recherche de la position : on avance tant que l'age du chainon est plus petit */
+    
     
     while (*ptete != NULL && (*ptete)->age < age) {
         ptete = &(*ptete)->suivant;
     }
 
-    /* Age absent de la liste : on cree un chainon et on l'insere a cette position */
+    
     if (*ptete == NULL || (*ptete)->age != age) {
         Chainon_age *nouveau = creer_chainon_age(age);
         nouveau->suivant = *ptete;
@@ -48,7 +47,7 @@ Chainon_age* inserer_ou_maj_age(Chainon_age *tete, LigneCSV ligne) {
     }
 
 
-    /* Mise a jour des compteurs (indices proteges contre les valeurs hors limites) */
+    
         if ((ligne.gender == MASCULIN || ligne.gender == FEMININ) && (ligne.user_type >= CONDUCTEUR && ligne.user_type <= PIETON)) {
        		 courant->compteurs[ligne.gender][ligne.user_type]++ ;
     }
