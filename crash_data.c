@@ -269,65 +269,6 @@ void liberer_AVL (Noeud_AVL* noeud){
 	free(noeud);
 }
 
-
-
-
-void menu_crash_data(Noeud_AVL *racine) {
-    int choix, annee, id;
-    Noeud_AVL *trouve;
-
-    do {
-        printf("\n===== MENU CRASH_DATA =====\n");
-        printf("1. Rechercher un accident\n");
-        printf("2. Calculer le bonus place du mort\n");
-        printf("0. Retour au menu principal\n");
-        printf("Votre choix : ");
-        scanf("%d", &choix);
-        vider_buffer();
-
-        if (choix == 1) {
-            printf("Annee de l'accident (2005-2024) : ");
-            scanf("%d", &annee);
-            vider_buffer();
-
-            if (verif_year(annee, ANNEE_MIN, ANNEE_MAX) == 0) {
-                printf("Annee invalide.\n");
-            }
-            else {
-                printf("Identifiant de collision : ");
-                scanf("%d", &id);
-                vider_buffer();
-
-                if (id < 0) {
-                    printf("Identifiant invalide.\n");
-                }
-                else {
-                    trouve = rechercher_accident(racine, creer_cle_accident(annee, id));
-                    afficher_details_accident(trouve);
-                }
-            }
-        }
-
-        else if (choix == 2) {
-            if (chemin_csv_crash != NULL) {
-                executer_place_du_mort(chemin_csv_crash);
-            }
-            else {
-                printf("Chemin CSV indisponible.\n");
-            }
-        }
-
-        else if (choix != 0) {
-            printf("Choix invalide.\n");
-        }
-
-    } while (choix != 0);
-}
-
-
-
-
-
 void menu_crash_data(Noeud_AVL *racine) {
     int choix, annee, id;
     Noeud_AVL *trouve;
