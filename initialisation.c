@@ -32,10 +32,10 @@ int min_val_2(int a, int b){
 int max_val_3(int a, int b, int c){
     int max = a;
 
-	if(b < max){
+	if(b > max){
         max = b;
 	}
-	if(c < max){
+	if(c > max){
         max = c;
 	}
 
@@ -57,8 +57,8 @@ return min;
 
 int* cree_tab_year(int size) { 
 
-	int tab_stat[size] = {0} ; 
-
+	int *tab_stat = malloc(size*sizeof(int)); 
+	exit_if_null_pointer(tab_stat);
     for (int i = 0; i < size; i++) {
         tab_stat[i] = 0;
     }
@@ -66,8 +66,6 @@ int* cree_tab_year(int size) {
     return tab_stat;
 }
 
-return vic;
-}
 
 int* cree_tab_year(int size) { 
 
@@ -85,19 +83,21 @@ int indiceAnnee (int year){                    //transforme une annee en positio
 }
 
 void compter_accidents (pAccident a, int tab_stat[], int * acc){
-	exit_if_null_pointer(a);
-
-	int indice = indiceAnnee(a->cle.year);
-
+	if(a==NULL){
+		return;
+	}
+	
     if (verif_year(a->cle.year, 2005, 2024)) {
+		int indice = indiceAnnee(a->cle.year);
         tab_stat[indice]++;
+		(*acc)++;
     }
 
-    compter_accidents(a->fg, tab_stat);
-    compter_accidents(a->fd, tab_stat);
+    compter_accidents(a->fg, tab_stat,acc);
+    compter_accidents(a->fd, tab_stat, acc);
 }
 
-void compter_gravite(Victime* v, Statistiques* stats) {
+void compter_gravite(Victime* v, StatAnnee* stats) {
 
     while (v != NULL) {
 
