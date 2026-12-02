@@ -67,20 +67,7 @@ int* cree_tab_year(int size) {
 }
 
 
-int* cree_tab_year(int size) { 
 
-	int tab_stat[size] = {0} ; 
-
-    for (int i = 0; i < size; i++) {
-        tab_stat[i] = 0;
-    }
-
-    return tab_stat;
-}
-
-int indiceAnnee (int year){                    //transforme une annee en position ds tab   i=0 -> 2005, ...
-	return year - 2005; 
-}
 
 void compter_accidents (pAccident a, int tab_stat[], int * acc){
 	if(a==NULL){
