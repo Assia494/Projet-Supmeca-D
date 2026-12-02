@@ -1,10 +1,9 @@
-#include "utiles.h" 
+#include "utiles.h"
 
 int verifier_arguments(int argc, char **argv) {
     if (argc != 3 || argv[1] == NULL || argv[2] == NULL) {
         fprintf(stderr, "Erreur : arguments manquants ou en trop.\n");
-        fprintf(stderr, "Utilisation : %s <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n",
-                (argc > 0 && argv[0] != NULL) ? argv[0] : "./crashTech");
+        fprintf(stderr, "Utilisation : %s <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n", (argc > 0 && argv[0] != NULL) ? argv[0] : "./crashTech");
         return 0;
     }
 
@@ -17,10 +16,23 @@ int verifier_arguments(int argc, char **argv) {
     return 1;
 }
 
-
-
-void viderbuffer(){
+void vider_buffer(void) {
     int c;
 
-    while((c = getchar()) != '\n' && c != EOF);                            //instruction vide : on ignore simplement chaque caractère lu
+    while ((c = getchar()) != '\n' && c != EOF);            // on ignore chaque caractere lu
+}
+
+/* Lit un entier au clavier. Retourne 1 si la saisie est correcte, 0 sinon.
+   Si l'entree standard est fermee (Ctrl+D), on quitte proprement. */
+
+int lire_entier(int *valeur) {
+    int resultat = scanf("%d", valeur);
+
+    if (resultat == EOF) {
+        printf("\nFin de saisie.\n");
+        exit(0);
+    }
+
+    vider_buffer();
+    return resultat == 1;
 }
