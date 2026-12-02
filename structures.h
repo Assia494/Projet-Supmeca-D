@@ -10,6 +10,8 @@
     #define TAILLE_LIGNE_MAX 512
     #define TAILLE_ID_MAX 32
     #define LARGEUR_MAX_BARRE 30
+    #define NB_ANNEES 20
+    #define NB_ANNEE_MIN 2005
 
     typedef struct  {
 
