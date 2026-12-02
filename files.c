@@ -13,39 +13,36 @@ FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {         //
     return fichier; 
 }
 
-int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {  //REFAIRE EN ENTIER LA FONCTION !!!!
+int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {
     char buffer[TAILLE_LIGNE_MAX];
 
     if (fichier == NULL || donnees == NULL) {
         return -1;
     }
 
-    if (fgets(buffer, sizeof(buffer), fichier) == NULL) {
-        return 0; 
-    }
+  
+    int trouve_ligne = 0;
 
-    
-    buffer[strcspn(buffer, "\n")] = '\0';
-
-    while(fgets(buffer, sizeof(buffer), fichier) !=NULL){
+    while (fgets(buffer, sizeof(buffer), fichier) != NULL) {
+        /* Suppression du retour à la ligne */
         buffer[strcspn(buffer, "\r\n")] = '\0';
-        if(buffer[0] != '\0'){
-            break;
-        }
-        if(buffer[0] == '\0'){
-            return 0;
-        }
-    }
-   
 
-    
-    char *debut_colonne;                                                          
-    char *courant = buffer;                                              
-    int index_colonne = 0;
+        /* Ignorer les lignes vides */
+        if (buffer[0] == '\0') {
+            continue;
+        }
+
+        trouve_ligne = 1;
+        break;
+    }
+
+    if (!trouve_ligne) {
+        return 0;
+    }
 
     donnees->year = 0;
-    donnees->collision_id[0] = 0;
-    donnees->vehicle_id[0] = 0;
+    donnees->collision_id = 0;
+    donnees->vehicule_id = 0;
     donnees->location = 0;
     donnees->user_type = 0;
     donnees->severity = 0;
@@ -53,60 +50,69 @@ int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {  //REFAIRE EN ENTIER LA F
     donnees->birth_year = 0;
     donnees->purpose = -1;
 
+    char *courant = buffer;
+    char *debut_colonne;
+    int index_colonne = 0;
+
+  
     while (index_colonne < 9) {
+
         debut_colonne = courant;
+
         char *point_virgule = strchr(courant, ';');
 
         if (point_virgule != NULL) {
             *point_virgule = '\0';
             courant = point_virgule + 1;
-        } 
-        
+        }
         else if (index_colonne < 8) {
-            /* Moins de 9 colonnes trouvées sur la ligne */
             return -1;
-        } 
-        
-        else {
-            courant = NULL;
         }
 
-        /* Retire d'éventuels espaces en début de debut_colonne (ex: " A01") */
+        
         while (*debut_colonne == ' ' || *debut_colonne == '\t') {
             debut_colonne++;
         }
 
+        
         switch (index_colonne) {
             case 0:
-                donnees->year = atoi(debut_colonne);                               //atoi -> convertit une chaîne de caractères en un entier de type int
+                donnees->year = atoi(debut_colonne);
                 break;
+
             case 1:
                 donnees->collision_id = atoi(debut_colonne);
                 break;
+
             case 2:
-                donnees->vehicle_id = atoi(debut_colonne);
+                donnees->vehicule_id = atoi(debut_colonne);
                 break;
+
             case 3:
                 donnees->location = atoi(debut_colonne);
                 break;
+
             case 4:
                 donnees->user_type = atoi(debut_colonne);
                 break;
+
             case 5:
                 donnees->severity = atoi(debut_colonne);
                 break;
+
             case 6:
                 donnees->gender = atoi(debut_colonne);
                 break;
+
             case 7:
                 donnees->birth_year = atoi(debut_colonne);
                 break;
+
             case 8:
-                if(*debut_colonne == '\0'){
+                if (*debut_colonne == '\0') {
                     donnees->purpose = -1;
                 }
-
-                else{
+                else {
                     donnees->purpose = atoi(debut_colonne);
                 }
                 break;
