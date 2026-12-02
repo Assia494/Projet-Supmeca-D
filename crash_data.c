@@ -224,9 +224,14 @@ void afficher_details_accidents(Noeud_AVL* noeud,  unsign long long  cle){
         printf("\n -> Véhicule #%d (ID: %d)\n", num_vehicule++, courant_vehicule->vehicule_id);
 
 		while(courant_victime != NULL){
-            printf("    *Victime #%d | gravité : %d | Age : %d | Genre : %d\n*", num_victime++,   );
+            printf("    *Victime #%d | gravité : %d | Age : %d | Genre : %d\n*", num_victime++, courant_victime->gravity, courant_victime->birth_year, courant_victime->gender);
+
+			courant_victime = courant_victime->suivant;
 		}
+
+		courant_vehicule = courant_vehicule->suivant;
 	}
+	printf("\n ===============================");
 }
 
 
