@@ -1,6 +1,6 @@
 #include "files.h"
 
-FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {
+FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {         //bien verifier files
     FILE* fichier = fopen("cy_crash_tech_small.csv", "r+");
     
     if (fichier == NULL){
@@ -13,7 +13,7 @@ FILE* openFile(const char* cy_crash_tech_small.csv, const char* r+) {
     return fichier; 
 }
 
-int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {
+int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {  //REFAIRE EN ENTIER LA FONCTION !!!!
     char buffer[TAILLE_LIGNE_MAX];
 
     if (fichier == NULL || donnees == NULL) {
@@ -29,10 +29,10 @@ int lire_ligne_csv(FILE *fichier, LigneCSV *donnees) {
 
     while(fgets(buffer, sizeof(buffer), fichier) !=NULL){
         buffer[strcspn(buffer, "\r\n")] = '\0';
-        if(buffer[0] != '0'){
+        if(buffer[0] != '\0'){
             break;
         }
-        if(feof(fichier)){
+        if(buffer[0] == '\0'){
             return 0;
         }
     }
