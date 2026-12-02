@@ -1,7 +1,7 @@
     #ifndef INITILISATION_H
        #define INITILISATION_H
 
-    #include "structure.h"
+    #include "structures.h"
 
     void exit_if_null_pointer(void* pointer);
     int verif_year(int nb,int y1,int y2);
