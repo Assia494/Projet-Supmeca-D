@@ -141,9 +141,9 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
     // printf("\n****************************** PYRAMIDE DES AGES *********************************\n");
 
     printf("\n\033[1;36m");
-    printf("=======================================\n");
-    printf("          PYRAMIDE DES AGES\n");
-    printf("=======================================\n");
+    printf("                =======================================\n");
+    printf("                          PYRAMIDE DES AGES\n");
+    printf("                =======================================\n");
     printf("\033[0m");
 
     if (filtre_genre == MASCULIN) {
