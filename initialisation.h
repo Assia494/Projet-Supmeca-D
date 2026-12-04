@@ -12,6 +12,6 @@
     int* cree_tab_year(int size);
     int indiceAnnee (int year);
     void compter_accidents (pAccident a, int tab_stat[], int * acc);
-    void compter_gravite(Victime* v, tab_Stat* stats);
+    void compter_gravite(Victime* v, StatAnnee* stats);
 
     #endif
