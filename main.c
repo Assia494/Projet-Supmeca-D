@@ -30,6 +30,13 @@ int main(int argc, char *argv[]) {
 
         menu_crash_data(racine);
         liberer_AVL(racine);
+
+    } else if (strcmp(mode, "PLACE_DU_MORT") == 0) {
+
+        StatPlaceMort tab[NB_ANNEES];          /* tableau statique : une case par annee */
+
+        charger_place_du_mort(chemin_csv, tab);
+        menu_place_du_mort(tab);
     }
 
     return 0;
