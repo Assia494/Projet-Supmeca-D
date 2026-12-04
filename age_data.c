@@ -340,7 +340,7 @@ void menu_age_data(Chainon_age *tete) {
             }
             
 			else {
-                printf("Usager : [0] tous\n [1] conducteur\n [2] passager\n [3] pieton  \n");
+                printf("Usager : \n [0] tous\n [1] conducteur\n [2] passager\n [3] pieton  \n");
 
                 if (!lire_entier(&usager) || usager < 0 || usager > 3) {
                     printf("Type d'usager invalide.\n");
