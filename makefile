@@ -1,7 +1,7 @@
-crashTech : main.o initialisation.o utiles.o files.o year_data.o age_data.o crash_data.o
-	gcc main.o initialisation.o utiles.o files.o year_data.o age_data.o crash_data.o -o crashTech
+crashTech : main.o initialisation.o utiles.o files.o year_data.o age_data.o crash_data.o place_du_mort.o
+	gcc main.o initialisation.o utiles.o files.o year_data.o age_data.o crash_data.o place_du_mort.o -o crashTech
 
-main.o : main.c main.h structures.h initialisation.h utiles.h files.h year_data.h age_data.h crash_data.h
+main.o : main.c main.h structures.h initialisation.h utiles.h files.h year_data.h age_data.h crash_data.h place_du_mort.h
 	gcc -c main.c
 
 initialisation.o : initialisation.c initialisation.h structures.h
@@ -21,6 +21,9 @@ age_data.o : age_data.c age_data.h structures.h initialisation.h files.h utiles.
 
 crash_data.o : crash_data.c crash_data.h structures.h initialisation.h files.h utiles.h
 	gcc -c crash_data.c
+
+place_du_mort.o : place_du_mort.c place_du_mort.h structures.h initialisation.h files.h utiles.h
+	gcc -c place_du_mort.c
 
 clean :
 	rm -f *.o crashTech
