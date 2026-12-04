@@ -255,7 +255,6 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
            (espaces ajoutés à gauche si le nombre est plus court, point décimal compris). */
     }
 
-    printf("\n***************************************************************\n");
 }
 
 
@@ -305,9 +304,9 @@ void afficher_tranches_ages(Chainon_age *tete) {
 
         p = p->suivant;
     }
-
+	printf("\n\033[1;36m");
     printf("\n===== VICTIMES PAR TRANCHES D'AGE =====\n");
-
+	printf("\033[0m");
     for (int k = 0; k < 5; k++) {
         printf("%s : %d victimes\n", labels[k], total[k]);
     }
@@ -319,7 +318,9 @@ void menu_age_data(Chainon_age *tete) {
     int choix = -1, genre, usager;
 
     do {
+		printf("\n\033[1;36m");
         printf("\n===== MENU AGE_DATA =====\n");
+		printf("\033[0m");
         printf("1. Pyramide des ages\n");
         printf("2. Tranches d'age\n");
         printf("0. Quitter\n");
