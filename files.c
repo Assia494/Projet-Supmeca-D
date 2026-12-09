@@ -149,7 +149,7 @@ int calcul_age(int annee_accident, int annee_naissance) {
 
     age = annee_accident - annee_naissance;
 
-    if (age < 0 || age > 120) {
+    if (age < 0 || age > 120) {              /* annee de naissance absente ou incoherente */
         return -1;
     }
 
