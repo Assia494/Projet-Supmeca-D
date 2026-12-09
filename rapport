@@ -1,0 +1,28 @@
+Répartissage des fonctions :
+
+Assia : 
+age_data.c ( pyramides, tranches d'ages, menu)
+fonctions bonus
+
+Sharani :
+year_data.c (menu)
+utiles.c
+files.c (calcul age)
+
+
+Catherine : 
+crash_data.c (fonctions de base AVL, affichage)
+initialisation.c
+
+ensemble : 
+reste des fonctions
+
+utilisation de l'IA :
+correction du code (débogage)
+organisation des taches (ordre des fonctions à réaliser)
+
+limitations du projet :
+            fichier CSV très lourd (difficile à compiler au début)
+            difficultés rencontrées dans la réalisation de la pyramide des ages
+            réalisation du projet necessite de respecter le bon ordre (impossible d'avancer si on reste bloqué sur quelques chose)
+            
