@@ -295,9 +295,9 @@ void afficher_tranches_ages(Chainon_age *tete) {
             k = 4;
         }
 
-        for (int g = 1; g <= 2; g++) {
-            for (int u = 1; u <= 3; u++) {
-                total[k] = total[k] + p->compteurs[g][u];
+        for (int i = 1; i <= 2; i++) {
+            for (int j = 1; j <= 3; j++) {
+                total[k] = total[k] + p->compteurs[i][j];
             }
         }
 
