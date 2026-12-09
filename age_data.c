@@ -256,10 +256,12 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
 
 }
 
-
+/* Affiche le nombre de victimes par tranche d'age
+Parcourt la liste des ages et additionne les compteurs de chaque age dans la case de sa tranche. */
 void afficher_tranches_ages(Chainon_age *tete) {
 
-    char *labels[5] = {
+    /* Nom de chaque tranche : labels[k] est le nom de la tranche numero k */
+    char *tranche[5] = {
         "0-17 ans",
         "18-24 ans",
         "25-39 ans",
@@ -267,50 +269,49 @@ void afficher_tranches_ages(Chainon_age *tete) {
         "60 ans et +"
     };
 
+    /* total[k] : nombre de victimes dans la tranche numero k (tout a 0 au depart) */
     int total[5] = {0};
 
     Chainon_age *p = tete;
 
     while (p != NULL) {
 
-        int k;
+        int k;    /* numero de la tranche (0 a 4) */
 
         if (p->age < 18) {
             k = 0;
         }
-        
-		else if (p->age < 25) {
+        else if (p->age < 25) {
             k = 1;
         }
-        
-		else if (p->age < 40) {
+        else if (p->age < 40) {
             k = 2;
         }
-        
-		else if (p->age < 60) {
+        else if (p->age < 60) {
             k = 3;
         }
-        
-		else {
+        else {
             k = 4;
         }
 
-        for (int i = 1; i <= 2; i++) {
-            for (int j = 1; j <= 3; j++) {
-                total[k] = total[k] + p->compteurs[i][j];
+        /* On ajoute toutes les victimes de cet age a sa tranche :
+           g = genre (1 homme, 2 femme), u = type d'usager (1 conducteur, 2 passager, 3 pieton) */
+        for (int g = 1; g <= 2; g++) {
+            for (int u = 1; u <= 3; u++) {
+                total[k] = total[k] + p->compteurs[g][u];
             }
         }
 
-        p = p->suivant;
+        p = p->suivant;    /* age suivant dans la liste */
     }
-	printf("\n\033[1;36m");
+
     printf("\n===== VICTIMES PAR TRANCHES D'AGE =====\n");
-	printf("\033[0m");
+
+    /* Affichage : une ligne par tranche */
     for (int k = 0; k < 5; k++) {
         printf("%s : %d victimes\n", labels[k], total[k]);
     }
 }
-
 
 void menu_age_data(Chainon_age *tete) {
 
