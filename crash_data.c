@@ -1,11 +1,14 @@
-
 #include "crash_data.h"
 
 
+/* ---------------------- VICTIMES ---------------------- */
+
+/* Cree une victime a partir d'une ligne du CSV.
+   Retourne un pointeur vers la victime allouee. */
 Victime* creer_victime(LigneCSV ligne) {
     Victime* v = malloc(sizeof(Victime));
 
-    if (v == NULL) {
+    if (v == NULL) {                    /* plus de memoire : on arrete le programme */
         fprintf(stderr, "Erreur allocation victime\n");
         exit(EXIT_FAILURE);
     }
@@ -15,12 +18,15 @@ Victime* creer_victime(LigneCSV ligne) {
     v->gender = ligne.gender;
     v->birth_year = ligne.birth_year;
     v->location = ligne.location;
-    v->suivant = NULL;
+    v->suivant = NULL;                  /* pas encore reliee a une autre victime */
 
     return v;
 }
 
 
+/* Ajoute une victime en tete de la liste des victimes d'un vehicule.
+   Ajout en tete = pas besoin de parcourir la liste (rapide).
+   Retourne la nouvelle tete de liste. */
 Victime* ajouter_victime(Victime* tete, LigneCSV ligne) {
     Victime* v = creer_victime(ligne);
     v->suivant = tete;
@@ -29,16 +35,19 @@ Victime* ajouter_victime(Victime* tete, LigneCSV ligne) {
 }
 
 
+/* Libere toute la liste des victimes d'un vehicule */
 void liberer_victime(Victime* tete) {
     while (tete != NULL) {
-        Victime* suivant = tete->suivant;
+        Victime* suivant = tete->suivant;   /* on garde l'adresse de la suivante avant le free */
         free(tete);
         tete = suivant;
     }
 }
 
 
+/* ---------------------- VEHICULES ---------------------- */
 
+/* Cree un vehicule (identifiant + type de trajet), sans victime pour l'instant */
 Vehicule* creer_vehicule(const char* id, int purpose) {
     Vehicule* v = malloc(sizeof(Vehicule));
 
@@ -47,8 +56,9 @@ Vehicule* creer_vehicule(const char* id, int purpose) {
         exit(EXIT_FAILURE);
     }
 
+    /* copie de l'identifiant (ex : "1" ou "A01"), tronque si trop long */
     strncpy(v->vehicule_id, id, TAILLE_ID_VEHICULE - 1);
-    v->vehicule_id[TAILLE_ID_VEHICULE - 1] = '\0';
+    v->vehicule_id[TAILLE_ID_VEHICULE - 1] = '\0';   /* fin de chaine garantie */
     v->purpose = purpose;
     v->victime = NULL;
     v->suivant = NULL;
@@ -60,6 +70,7 @@ Vehicule* creer_vehicule(const char* id, int purpose) {
 Vehicule* trouver_ajouter_vehicule(Vehicule** tete, LigneCSV ligne) {
     Vehicule* courant = *tete;
 
+    /* 1) Recherche du vehicule dans la liste de l'accident */
     while (courant != NULL) {
 
         if (strcmp(courant->vehicule_id, ligne.vehicule_id) == 0) {
@@ -70,6 +81,7 @@ Vehicule* trouver_ajouter_vehicule(Vehicule** tete, LigneCSV ligne) {
         courant = courant->suivant;
     }
 
+    /* 2) Vehicule pas encore present : on le cree et on l'ajoute en tete */
     Vehicule* nouveau = creer_vehicule(ligne.vehicule_id, ligne.purpose);
     nouveau->victime = ajouter_victime(NULL, ligne);
     nouveau->suivant = *tete;
@@ -79,30 +91,30 @@ Vehicule* trouver_ajouter_vehicule(Vehicule** tete, LigneCSV ligne) {
 }
 
 
+/* Libere la liste des vehicules d'un accident, et leurs victimes */
 void liberer_vehicule(Vehicule* tete) {
     while (tete != NULL) {
         Vehicule* suivant = tete->suivant;
-        liberer_victime(tete->victime);
+        liberer_victime(tete->victime);     /* d'abord les victimes du vehicule */
         free(tete);
         tete = suivant;
     }
 }
 
 
+/* ---------------------- CLE D'UN ACCIDENT ---------------------- */
 
+/* Un meme identifiant peut exister pour plusieurs annees.
+   On combine donc l'annee et l'identifiant en une seule cle de 64 bits :
+     - les 32 bits de gauche contiennent l'annee
+     - les 32 bits de droite contiennent l'identifiant
+   Exemple : 2015 et 42664 -> cle unique. Les cles sont triees par annee puis par id. */
 unsigned long long creer_cle_accident(int annee, int id) {
     return ((unsigned long long)(unsigned int)annee << 32)
            | (unsigned int)id;
 }
 
 
-
-/* ============================================================
-   AVL (d'apres le cours Info3 - AVL)
-   equilibre = hauteur sous-arbre droit - hauteur sous-arbre gauche
-   ============================================================ */
-
-/* Cree un noeud : pas de fils, donc equilibre = 0 */
 Noeud_AVL* creer_noeud_AVL(unsigned long long cle) {
     Noeud_AVL* n = malloc(sizeof(Noeud_AVL));
     exit_if_null_pointer(n);
@@ -117,7 +129,6 @@ Noeud_AVL* creer_noeud_AVL(unsigned long long cle) {
 }
 
 
-/* Rotation simple a gauche : le fils droit (pivot) remonte */
 Noeud_AVL* rotationGauche(Noeud_AVL* a) {
     Noeud_AVL* pivot;
     int eq_a, eq_p;
@@ -138,7 +149,6 @@ Noeud_AVL* rotationGauche(Noeud_AVL* a) {
 }
 
 
-/* Rotation simple a droite : le fils gauche (pivot) remonte */
 Noeud_AVL* rotationDroite(Noeud_AVL* a) {
     Noeud_AVL* pivot;
     int eq_a, eq_p;
@@ -159,7 +169,6 @@ Noeud_AVL* rotationDroite(Noeud_AVL* a) {
 }
 
 
-/* Double rotation gauche : rotation droite du fils droit, puis rotation gauche */
 Noeud_AVL* doubleRotationGauche(Noeud_AVL* a) {
     a->fd = rotationDroite(a->fd);
 
@@ -167,7 +176,6 @@ Noeud_AVL* doubleRotationGauche(Noeud_AVL* a) {
 }
 
 
-/* Double rotation droite : rotation gauche du fils gauche, puis rotation droite */
 Noeud_AVL* doubleRotationDroite(Noeud_AVL* a) {
     a->fg = rotationGauche(a->fg);
 
@@ -175,11 +183,9 @@ Noeud_AVL* doubleRotationDroite(Noeud_AVL* a) {
 }
 
 
-/* Choisit la rotation selon l'equilibre du noeud et de son fils */
 Noeud_AVL* equilibrerAVL(Noeud_AVL* a) {
 
     if (a->equilibre >= 2) {
-        /* sous-arbre droit plus profond */
 
         if (a->fd->equilibre >= 0) {
             return rotationGauche(a);
@@ -190,7 +196,6 @@ Noeud_AVL* equilibrerAVL(Noeud_AVL* a) {
     }
 
     else if (a->equilibre <= -2) {
-        /* sous-arbre gauche plus profond */
 
         if (a->fg->equilibre <= 0) {
             return rotationDroite(a);
@@ -204,12 +209,9 @@ Noeud_AVL* equilibrerAVL(Noeud_AVL* a) {
 }
 
 
-/* Insere la ligne dans l'AVL.
-   h : difference d'equilibre (1 si la hauteur du sous-arbre a augmente, 0 sinon) */
 Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, int* h) {
 
     if (a == NULL) {
-        /* nouvel accident */
 
         *h = 1;
         a = creer_noeud_AVL(cle);
@@ -222,7 +224,6 @@ Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, in
 
         a->fg = insertionAVL(a->fg, cle, ligne, h);
         *h = -*h;
-        /* difference de -1 si on insere a gauche */
     }
 
     else if (cle > a->cle_accident) {
@@ -231,7 +232,6 @@ Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, in
     }
 
     else {
-        /* accident deja present : on ajoute la victime */
 
         trouver_ajouter_vehicule(&a->vehicule, ligne);
         *h = 0;
@@ -240,18 +240,14 @@ Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, in
     }
 
     if (*h != 0) {
-        /* s'il y a changement... */
 
         a->equilibre = a->equilibre + *h;
-        /* ... mise a jour de l'equilibre */
 
         a = equilibrerAVL(a);
 
         if (a->equilibre == 0) {
-            /* arbre de nouveau equilibre : */
 
             *h = 0;
-            /* ses ancetres ne changent pas */
         }
         else {
             *h = 1;
@@ -260,7 +256,6 @@ Noeud_AVL* insertionAVL(Noeud_AVL* a, unsigned long long cle, LigneCSV ligne, in
 
     return a;
 }
-
 
 
 Noeud_AVL* rechercher_accident(Noeud_AVL* n, unsigned long long cle) {
@@ -277,6 +272,7 @@ Noeud_AVL* rechercher_accident(Noeud_AVL* n, unsigned long long cle) {
 }
 
 
+/* ---------------------- CHARGEMENT DU FICHIER ---------------------- */
 
 Noeud_AVL* charger_crash_data(const char* chemin_csv) {
     FILE* fichier = openFile(chemin_csv);
@@ -293,6 +289,7 @@ Noeud_AVL* charger_crash_data(const char* chemin_csv) {
             continue;
         }
 
+        /* en-tete, annee hors 2005-2024, ou identifiants manquants : ignores */
         if (!verif_year(ligne.year, ANNEE_MIN, ANNEE_MAX) ||
             ligne.collision_id < 0 || ligne.vehicule_id[0] == '\0') {
 
@@ -312,8 +309,10 @@ Noeud_AVL* charger_crash_data(const char* chemin_csv) {
 }
 
 
+/* ---------------------- AFFICHAGE ---------------------- */
 
-/* Fonctions d'affichage : affichent le texte correspondant a un code */
+/* Fonctions d'affichage : affichent le texte correspondant a un code du fichier
+   (ex : severity = 2 -> "Tue"), plus lisible qu'un simple nombre */
 void afficher_trajet(int purpose) {
 
     switch (purpose) {
@@ -343,6 +342,7 @@ void afficher_trajet(int purpose) {
             break;
         }
 
+        /* 6 et plus : autres trajets ; valeur absente (-1) ou 0 : non renseigne */
         default: {
             if (purpose >= 6) {
                 printf("Autre");
@@ -427,7 +427,9 @@ void afficher_usager(int user_type) {
 }
 
 
-
+/* Affiche un accident : chaque vehicule avec son trajet,
+   puis chaque victime (type d'usager, age, genre, gravite).
+   n vaut NULL si la recherche n'a rien trouve. */
 void afficher_details_accident(Noeud_AVL* n) {
 
     if (n == NULL) {
@@ -435,23 +437,27 @@ void afficher_details_accident(Noeud_AVL* n) {
         return;
     }
 
+    /* on retrouve l'annee a partir de la cle (les 32 bits de gauche) */
     int annee = (int)(n->cle_accident >> 32);
 
-    printf("\n\033[1;36m");
+    printf("\n\033[1;36m");             /* \033[1;36m : texte en cyan gras */
     printf("=======================================\n");
+    /* (unsigned int)cle : garde les 32 bits de droite = l'identifiant */
     printf("   ACCIDENT %08u - ANNEE %d\n", (unsigned int)n->cle_accident, annee);
     printf("=======================================\n");
-    printf("\033[0m");
+    printf("\033[0m");                     /* retour a la couleur normale */
 
+    /* parcours de la liste des vehicules */
     for (Vehicule* v = n->vehicule; v != NULL; v = v->suivant) {
 
         printf("\nVehicule %s | Trajet : ", v->vehicule_id);
         afficher_trajet(v->purpose);
         printf("\n");
 
+        /* parcours de la liste des victimes du vehicule */
         for (Victime* p = v->victime; p != NULL; p = p->suivant) {
 
-            int age = calcul_age(annee, p->birth_year);
+            int age = calcul_age(annee, p->birth_year);   /* -1 si annee de naissance inconnue */
 
             printf("  - ");
             afficher_usager(p->user_type);
@@ -473,7 +479,10 @@ void afficher_details_accident(Noeud_AVL* n) {
 }
 
 
+/* ---------------------- MENU ---------------------- */
 
+/* Menu du mode CRASH_DATA : l'utilisateur saisit une annee et un identifiant,
+   le programme affiche l'accident correspondant. Recommence jusqu'au choix 0. */
 void menu_crash_data(Noeud_AVL* racine) {
 
     int choix = -1, annee, id;
@@ -517,7 +526,6 @@ void menu_crash_data(Noeud_AVL* racine) {
 
     } while (choix != 0);
 }
-
 
 
 void liberer_AVL(Noeud_AVL* n) {
