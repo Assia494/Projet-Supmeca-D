@@ -20,6 +20,7 @@ reste des fonctions
 utilisation de l'IA :
 correction du code (débogage)
 organisation des taches (ordre des fonctions à réaliser)
+commenter place_du_mort
 
 limitations du projet :
             fichier CSV très lourd (difficile à compiler au début)
