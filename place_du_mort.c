@@ -49,9 +49,6 @@ void afficher_place_du_mort_global(StatPlaceMort tab[NB_ANNEES]) {
     int total = 0;
     int passager_avant = 0;
 
-    /* Particularite de ce mode : contrairement a YEAR_DATA qui affiche
-       une seule annee a la fois, on additionne ici les 20 annees
-       pour obtenir un pourcentage global */
     for (int i = 0; i < NB_ANNEES; i++) {
         total = total + tab[i].tues_total;
         passager_avant = passager_avant + tab[i].tues_passager_avant;
