@@ -12,7 +12,7 @@ int main(int argc, char *argv[]) {
 
     if (strcmp(mode, "YEAR_DATA") == 0) {
 
-        StatAnnee tab[NB_ANNEES];              /* tableau statique : une case par annee */
+        StatAnnee tab[NB_ANNEES];              /*tableau statique : une case par annee*/
 
         charger_year_data(chemin_csv, tab);
         menu_year_data(tab);
