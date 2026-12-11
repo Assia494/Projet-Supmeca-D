@@ -256,12 +256,10 @@ void afficher_pyramide_ages(Chainon_age *tete, int filtre_genre, int filtre_usag
 
 }
 
-/* Affiche le nombre de victimes par tranche d'age
-Parcourt la liste des ages et additionne les compteurs de chaque age dans la case de sa tranche. */
+
 void afficher_tranches_ages(Chainon_age *tete) {
 
-    /* Nom de chaque tranche : labels[k] est le nom de la tranche numero k */
-    char *tranche[5] = {
+    char *labels[5] = {
         "0-17 ans",
         "18-24 ans",
         "25-39 ans",
@@ -269,49 +267,50 @@ void afficher_tranches_ages(Chainon_age *tete) {
         "60 ans et +"
     };
 
-    /* total[k] : nombre de victimes dans la tranche numero k (tout a 0 au depart) */
     int total[5] = {0};
 
     Chainon_age *p = tete;
 
     while (p != NULL) {
 
-        int k;    /* numero de la tranche (0 a 4) */
+        int k;
 
         if (p->age < 18) {
             k = 0;
         }
-        else if (p->age < 25) {
+        
+		else if (p->age < 25) {
             k = 1;
         }
-        else if (p->age < 40) {
+        
+		else if (p->age < 40) {
             k = 2;
         }
-        else if (p->age < 60) {
+        
+		else if (p->age < 60) {
             k = 3;
         }
-        else {
+        
+		else {
             k = 4;
         }
 
-        /* On ajoute toutes les victimes de cet age a sa tranche :
-           g = genre (1 homme, 2 femme), u = type d'usager (1 conducteur, 2 passager, 3 pieton) */
         for (int g = 1; g <= 2; g++) {
             for (int u = 1; u <= 3; u++) {
                 total[k] = total[k] + p->compteurs[g][u];
             }
         }
 
-        p = p->suivant;    /* age suivant dans la liste */
+        p = p->suivant;
     }
-
+	printf("\n\033[1;36m");
     printf("\n===== VICTIMES PAR TRANCHES D'AGE =====\n");
-
-    /* Affichage : une ligne par tranche */
+	printf("\033[0m");
     for (int k = 0; k < 5; k++) {
         printf("%s : %d victimes\n", labels[k], total[k]);
     }
 }
+
 
 void menu_age_data(Chainon_age *tete) {
 
@@ -334,14 +333,14 @@ void menu_age_data(Chainon_age *tete) {
 
         if (choix == 1) {
 
-            printf("Genre : \n [0] tous\n [1] hommes\n [2] femmes  \n");
+            printf("Genre : \n[0] tous\n [1] hommes\n [2] femmes : \n");
 
             if (!lire_entier(&genre) || genre < 0 || genre > 2) {
                 printf("Genre invalide.\n");
             }
             
 			else {
-                printf("Usager : \n [0] tous\n [1] conducteur\n [2] passager\n [3] pieton  \n");
+                printf("Usager : [0] tous\n [1] conducteur\n [2] passager\n [3] pieton : \n");
 
                 if (!lire_entier(&usager) || usager < 0 || usager > 3) {
                     printf("Type d'usager invalide.\n");

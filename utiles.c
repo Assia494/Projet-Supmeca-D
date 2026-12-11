@@ -22,7 +22,9 @@ void vider_buffer(void) {
     while ((c = getchar()) != '\n' && c != EOF);            // on ignore chaque caractere lu
 }
 
-/* Lit un entier au clavier. Retourne 1 si la saisie est correcte, 0 sinon. */
+/* Lit un entier au clavier. Retourne 1 si la saisie est correcte, 0 sinon.
+   Si l'entree standard est fermee (Ctrl+D), on quitte proprement. */
+
 int lire_entier(int *valeur) {
     int resultat = scanf("%d", valeur);
 

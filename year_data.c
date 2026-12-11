@@ -35,10 +35,7 @@ void charger_year_data(const char *chemin_csv, StatAnnee tab[NB_ANNEES]) {
     FILE *fichier = openFile(chemin_csv);       /* quitte le programme si echec */
     LigneCSV ligne;
     int resultat;
-   
-/* Les lignes du fichier sont melangees : les victimes d'un meme accident ne se suivent pas. On garde donc un bit par accident pour ne le compter
-   qu'une seule fois. */
-    
+
     unsigned char *vus[NB_ANNEES];              /* tableau de bits par annee */
     int taille[NB_ANNEES];                      /* taille (en octets) de chaque tableau */
 

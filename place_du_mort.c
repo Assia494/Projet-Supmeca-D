@@ -60,7 +60,6 @@ void afficher_place_du_mort_global(StatPlaceMort tab[NB_ANNEES]) {
     printf("=======================================\n");
     printf("\033[0m");
 
-    /* On verifie qu'il y a au moins un tue pour eviter une division par zero */
     if (total == 0) {
         printf("Aucune personne tuee dans le fichier.\n");
         return;
@@ -68,7 +67,6 @@ void afficher_place_du_mort_global(StatPlaceMort tab[NB_ANNEES]) {
 
     printf("Nombre total de personnes tuees : %d\n", total);
     printf("Tuees a la place du passager avant : %d\n", passager_avant);
-    /* 100.0 (et non 100) force une division a virgule : sinon la division entiere donnerait 0. %.2f affiche 2 decimales et %% affiche le signe % */
     printf("Pourcentage : %.2f%%\n", 100.0 * passager_avant / total);
 }
 
@@ -85,7 +83,6 @@ void afficher_place_du_mort_annee(StatPlaceMort tab[NB_ANNEES], int annee) {
 
     printf("\n===== PLACE DU MORT EN %d =====\n", annee);
 
-    /* Une annee sans tue donnerait une division par zero */
     if (tab[indice].tues_total == 0) {
         printf("Aucune personne tuee cette annee.\n");
         return;
@@ -104,8 +101,6 @@ void menu_place_du_mort(StatPlaceMort tab[NB_ANNEES]) {
     int annee;
 
     do {
-        /* Particularite du menu : le choix 1 n'a pas besoin de saisie
-           supplementaire (resultat global), seul le choix 2 demande une annee */
         printf("\n===== MENU PLACE_DU_MORT =====\n");
         printf("1. Pourcentage sur toutes les annees\n");
         printf("2. Pourcentage pour une annee\n");
