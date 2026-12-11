@@ -1,6 +1,10 @@
 # Projet-Supmeca-D
 
-Consigne pour compiler :
+Consignes pour compiler : 
+
+make
+
+Consignes pur éxécuter : 
 
 ./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv
 
